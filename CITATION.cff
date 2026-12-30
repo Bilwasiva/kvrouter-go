@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use kvrouter-go in research or production LLM serving evaluation, please cite it as below."
+title: "KVRouter-Go: Zero-Dependency Prefix-Aware KV-Cache LLM Inference Router and Disaggregated P/D Simulator"
+authors:
+  - family-names: "Basu Mallick"
+    given-names: "Bilwasiva"
+    affiliation: "The Ohio State University"
+version: "1.0.0"
+date-released: "2026-12-30"
+license: "MIT"
+repository-code: "https://github.com/Bilwasiva/kvrouter-go"
+url: "https://bilwasiva.github.io/projects/#spec=kvrouter-go-oss"
+keywords:
+  - llm-serving
+  - kv-cache
+  - radix-tree
+  - prefix-caching
+  - disaggregated-inference
+  - deficit-round-robin
+  - golang

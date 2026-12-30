@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-bench:
+    name: Go ${{ matrix.go-version }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        go-version: ["1.22", "1.24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go-version }}
+      - name: Vet
+        run: go vet ./...
+      - name: Race-Detected Unit Tests
+        run: go test -race -v ./...
+      - name: Build CLI Binary
+        run: go build -o kvrouter ./cmd/kvrouter
+      - name: Execute Deterministic Benchmark
+        run: ./kvrouter bench --workers 8 --requests 2000 --seed 2026
